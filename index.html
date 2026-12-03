@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
@@ -566,7 +565,22 @@ html
                 const section = document.getElementById('section').value;
                 const code = 'NP27-' + Math.floor(100000 + Math.random() * 900000);
 
-                summaryEl.innerHTML = `أهلاً <strong class="text-white">${name}</strong>، تم تأكيد حجز <strong class="text-brand-cyan">${count}</strong> تذكرة (${section}) لحضور مهرجان نبض الشباب في نادي الاتحاد بتاريخ 1/1/2027.`;
+                summaryEl.innerHTML = '';
+const add = (text, cls) => {
+    if (cls) {
+        const s = document.createElement('strong');
+        s.className = cls;
+        s.textContent = text;
+        summaryEl.appendChild(s);
+    } else {
+        summaryEl.appendChild(document.createTextNode(text));
+    }
+};
+add('أهلاً ');
+add(name, 'text-white');
+add('، تم تأكيد حجز ');
+add(count, 'text-brand-cyan');
+add(` تذكرة (${section}) لحضور مهرجان نبض الشباب في نادي الاتحاد بتاريخ 1/1/2027.`);
                 ticketNumEl.textContent = `TICKET #${code}`;
 
                 form.classList.add('hidden');
